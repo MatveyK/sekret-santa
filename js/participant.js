@@ -21,7 +21,7 @@
   }
   function makeLetterPanel(letter,index){
     const wrapper=el('div','letter-panel hidden');wrapper.id='letter-'+index;
-    const filename=el('div','letter-filename',i18n.t('letterFilename',{filename:letter.filename}));wrapper.append(filename);
+    const filename=el('div','letter-filename',letter.filename);wrapper.append(filename);
     let blob;
     // Decode only after opening a recipient's letter; files are already decrypted in memory.
     const body=core.fromBase64Url(letter.data);
@@ -31,13 +31,12 @@
       wrapper.append(el('div','letter-text',text));
     }else if(letter.mime.startsWith('image/')){
       const img=el('img','letter-image');const url=URL.createObjectURL(blob);previews.push(url);
-      img.src=url;img.alt=i18n.t('letterFilename',{filename:letter.filename});wrapper.append(img);
+      img.src=url;img.alt=letter.filename;wrapper.append(img);
     }else if(letter.mime==='application/pdf'){
       const frame=el('iframe','letter-pdf');const url=URL.createObjectURL(blob);previews.push(url);
-      frame.src=url;frame.title=i18n.t('letterFilename',{filename:letter.filename});frame.setAttribute('sandbox','');
+      frame.src=url;frame.title=letter.filename;frame.setAttribute('sandbox','');
       wrapper.append(frame);
     }else wrapper.append(el('p',null,i18n.t('noPreview')));
-    wrapper.append(el('p','letter-note',i18n.t('letterOriginal')));
     return wrapper;
   }
   function renderResult(){
