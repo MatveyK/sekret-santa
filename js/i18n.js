@@ -23,10 +23,14 @@
   };
   let locale = (navigator.languages || [navigator.language || 'fr']).map(x => x.toLowerCase().split('-')[0]).find(x => translations[x]) || 'fr';
   const listeners = [];
-  function t(key, args={}) {
+  function parts(key, args={}) {
     const raw = translations[locale][key] || translations.fr[key] || key;
-    return raw.replace(/\{(\w+)\}/g, (_, n) => String(args[n] ?? ''));
+    // Keep inserted values separate so a caller can pass a text node or an element.
+    return raw.split(/\{(\w+)\}/g).map((part, index) =>
+      index % 2 === 1 ? args[part] ?? '' : part
+    );
   }
+  function t(key, args) { return parts(key, args).join(''); }
   function apply() {
     document.documentElement.lang = locale;
     document.querySelectorAll('[data-i18n]').forEach(el => {el.textContent = t(el.dataset.i18n);});
@@ -35,5 +39,5 @@
   }
   function setLanguage(l) {if(!translations[l]) return; locale=l;apply();}
   function start() {const select=document.getElementById('languageSelect');if(select) select.addEventListener('change',()=>setLanguage(select.value));apply();}
-  window.SantaI18n={t,apply,start,setLanguage,onChange:fn=>listeners.push(fn),get language(){return locale},languages:Object.keys(translations)};
+  window.SantaI18n={t,parts,apply,start,setLanguage,onChange:fn=>listeners.push(fn),get language(){return locale},languages:Object.keys(translations)};
 })();

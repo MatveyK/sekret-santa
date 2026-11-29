@@ -10,4 +10,5 @@
 .letter-input textarea{resize:vertical;line-height:1.5}
 .letter-input:disabled label{cursor:not-allowed}
 .recipient-card > p{overflow-wrap:anywhere}
+.other-giver-name{color:var(--gold);font-weight:750;font-size:1.15em}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}

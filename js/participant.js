@@ -50,10 +50,14 @@
       const card=el('article','recipient-card');card.append(el('div','person-star','✧'));
       card.append(el('div','recipient-number',i18n.t('recipientLabel',{number:index+1})));
       card.append(el('h3','recipient-name',recipient.name));
-      const hint = typeof recipient.otherGiverName === 'string' && recipient.otherGiverName
-        ? i18n.t('otherGiverHint', {giver: recipient.otherGiverName, recipient: recipient.name})
-        : i18n.t('recipientHint');
-      card.append(el('p',null,hint));
+      const hint = el('p');
+      if (typeof recipient.otherGiverName === 'string' && recipient.otherGiverName) {
+        const giver = el('strong', 'other-giver-name', recipient.otherGiverName);
+        hint.append(...i18n.parts('otherGiverHint', {giver, recipient:recipient.name}));
+      } else {
+        hint.textContent = i18n.t('recipientHint');
+      }
+      card.append(hint);
       const actions=el('div','recipient-actions');
       const reveal=el('button','button button-primary');reveal.type='button';
       reveal.setAttribute('aria-controls','letter-'+index);
