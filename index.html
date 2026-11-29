@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' blob:; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title data-i18n="invitationTitle">Secret Santa · Invitation privée</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/core.js"></script>
+  <script defer src="js/participant.js"></script>
+</head>
+<body class="recipient-page">
+  <div class="lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="site-wrap">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">✳</span> <span>SECRET <strong>SANTA</strong></span></div>
+      <label class="language-field"><span id="languageLabel" data-i18n="languageLabel">Langue</span><select id="languageSelect" aria-labelledby="languageLabel"><option value="fr">Français</option><option value="de">Deutsch</option></select></label>
+    </header>
+
+    <main id="main" class="recipient-main">
+      <div class="eyebrow"><span class="sparkle">✦</span> <span data-i18n="theSeason">LA SAISON DES SURPRISES</span> <span class="sparkle">✦</span></div>
+      <div class="hero-gift" aria-hidden="true"><div class="gift-bow">✳</div><div class="gift-box"><div class="gift-stripe"></div></div><div class="gift-lid"></div></div>
+      <h1 id="heroTitle" data-i18n="recipientWelcomeTitle">Une petite magie vous attend.</h1>
+      <p class="hero-description" id="heroDescription" data-i18n="recipientWelcomeDesc">Ouvrez votre invitation personnelle pour découvrir les souhaits que vous allez réaliser.</p>
+      <section id="status" class="status-message" role="status" aria-live="polite"><span data-i18n="recipientEmpty">Votre lien personnel révélera vos deux destinataires.</span></section>
+      <section id="result" class="results hidden" aria-labelledby="missionLabel">
+        <div class="results-heading"><div class="small-label" id="missionLabel" data-i18n="yourMission">VOTRE MISSION SECRÈTE</div><h2 id="greeting"></h2><p data-i18n="giveToTwo">Vous offrirez un cadeau à ces deux personnes. Leurs lettres de souhaits vous attendent ci-dessous.</p></div>
+        <div id="recipients" class="recipient-cards"></div>
+      </section>
+    </main>
+    <footer class="footer"><span data-i18n="privacyFooter">Votre invitation est privée. Toute personne possédant ce lien peut voir votre tirage : gardez-le secret.</span><span class="footer-ornament" aria-hidden="true">✦ ✳ ✦</span></footer>
+  </div>
+</body>
+</html>
