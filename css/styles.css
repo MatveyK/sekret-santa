@@ -11,4 +11,20 @@
 .letter-input:disabled label{cursor:not-allowed}
 .recipient-card > p{overflow-wrap:anywhere}
 .other-giver-name{color:var(--gold);font-weight:750;font-size:1.15em}
+@keyframes bulb-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lights span { animation: bulb-twinkle 5s ease-in-out infinite; }
+  .lights span:nth-child(2) { animation-delay: -3.1s; }
+  .lights span:nth-child(3) { animation-delay: -1.4s; }
+  .lights span:nth-child(4) { animation-delay: -4.2s; }
+  .lights span:nth-child(5) { animation-delay: -0.6s; }
+  .lights span:nth-child(6) { animation-delay: -2.8s; }
+  .lights span:nth-child(7) { animation-delay: -1.9s; }
+  .lights span:nth-child(8) { animation-delay: -4.7s; }
+  .lights span:nth-child(9) { animation-delay: -0.9s; }
+  .lights span:nth-child(10) { animation-delay: -3.6s; }
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
